@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>文件上传</title>
+    <style>
+        /* 简单美化样式，让标签和输入框对齐 */
+        .form-group {
+            margin: 15px 0;
+        }
+        label {
+            display: inline-block;
+            width: 100px; /* 固定标签宽度，使输入框对齐 */
+        }
+    </style>
+</head>
+<body>
+    <h1>上传文件</h1>
+    <form action="/upload" method="post" enctype="multipart/form-data">
+        <!-- 模板文件上传框及标签 -->
+        <div class="form-group">
+            <label for="templateFile">模板文件：</label>
+            <input type="file" name="模板文件" id="templateFile">
+        </div>
+
+        <!-- 功能点文件上传框及标签 -->
+        <div class="form-group">
+            <label for="functionFile">功能点文件：</label>
+            <input type="file" name="功能点文件" id="functionFile">
+        </div>
+
+        <input type="submit" value="上传">
+    </form>
+
+    <br><br><br><br><br>
+    <!-- 使用说明区域 -->
+    <div class="instructions">
+        <h2>使用说明</h2>
+        <p>
+            本页面用于上传模板文件和功能点文件，支持以下操作说明：<br>
+            1. 模板文件为可选上传，若不上传则系统将自动使用默认模板进行处理，默认模板<strong>增删改查-4，打开关闭-1，增删改查出入-6</strong>；<br>
+            2. 功能点文件为必填项，需按照指定xlsx格式上传；<br>
+            3. 上传成功后可前往功能页面选择对应的处理方式（COSMIC或NESMA）执行脚本；<br>
+            4. 以下为功能点文件范例，使用了默认的模板文件。
+        </p>
+
+        <!-- 表格容器（适配小屏幕滚动） -->
+        <div class="table-container">
+            <style>
+        /* 表格样式补充：同时设置 th 和 td 居中 */
+                .info-table th,
+                .info-table td {  /* 新增 td 选择器 */
+                    text-align: center; /* 单元格文字水平居中（同时作用于表头和内容） */
+                    vertical-align: middle; /* 可选：垂直居中，避免内容上下偏移 */
+                }
+                .info-table th {
+                    width: 150px;
+                    white-space: nowrap;
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                }
+                .info-table td {
+                    width: 100px;
+                    white-space: nowrap;
+                }
+                .table-container {
+                    width: 100%;
+                    margin: 0 auto;
+                }
+            </style>
+
+            <table class="info-table">
+                <tr>
+                    <th>模板</th>
+                    <th>模块</th>
+                    <th>主语描述</th>
+                    <th>主语</th>
+                    <th>主语后缀(可选)</th>
+                    <th>属性信息(可选)</th>
+                </tr>
+                <tr>
+                    <td><strong>增删改查-4</strong></td>
+                    <td>EDNS区域识别功能建设</td>
+                    <td>区域识别</td>
+                    <td>精准调度缓存系统用户响应匹配规则信息</td>
+                    <td>管理</td>
+                    <td>区域ID，用户列表</td>
+                </tr>
+                <tr>
+                    <td><strong>打开关闭-1</strong></td>
+                    <td>EDNS区域识别功能建设</td>
+                    <td>区域识别</td>
+                    <td>精准调度缓存系统</td>
+                    <td>功能开关</td>
+                    <td>开关状态</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+</body>
+</html>
+
+

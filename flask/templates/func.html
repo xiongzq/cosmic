@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Function Page</title>
+    <!-- 引入 Bootstrap CSS -->
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .tab-content {
+            margin-top: 20px;
+        }
+        /* 加载提示样式 */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(255, 255, 255, 0.8); /* 半透明白色背景 */
+            display: none; /* 默认隐藏 */
+            justify-content: center;
+            align-items: center;
+            z-index: 1000; /* 确保在最上层 */
+        }
+        .loading-text {
+            font-size: 24px;
+            color: #333;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>选择功能</h1>
+        <ul class="nav nav-tabs" id="myTab">
+            <!-- 1. 调整选项卡顺序：将 cosmic 放在第一个 -->
+            <li class="nav-item">
+                <!-- 2. 设置 cosmic 为默认激活状态：添加 active 类，aria-selected="true" -->
+                <a class="nav-link active" id="cosmic-tab" data-toggle="tab" href="#cosmic" role="tab" aria-controls="cosmic" aria-selected="true">Cosmic</a>
+            </li>
+            <li class="nav-item">
+                <!-- 3. 将 nesma 设为非激活状态：移除 active 类，aria-selected="false" -->
+                <a class="nav-link" id="nesma-tab" data-toggle="tab" href="#nesma" role="tab" aria-controls="nesma" aria-selected="false">Nesma</a>
+            </li>
+        </ul>
+        <div class="tab-content" id="myTabContent">
+            <!-- 4. 调整内容面板顺序：cosmic 内容放在第一个 -->
+            <!-- 5. 设置 cosmic 内容面板为默认显示：添加 show active 类 -->
+            <div class="tab-pane fade show active" id="cosmic" role="tabpanel" aria-labelledby="cosmic-tab">
+                <p>这是 Cosmic 选项的内容。</p>
+            </div>
+            <!-- 6. 将 nesma 内容面板设为非默认显示：移除 show active 类 -->
+            <div class="tab-pane fade" id="nesma" role="tabpanel" aria-labelledby="nesma-tab">
+                <p>这是 Nesma 选项的内容。</p>
+            </div>
+        </div>
+        <form id="executeForm" action="/execute" method="post">
+            <!-- 7. 隐藏字段默认值改为 cosmic，与默认选项卡保持一致 -->
+            <input type="hidden" id="selectedOption" name="selectedOption" value="cosmic">
+            <button type="button" class="btn btn-primary" onclick="executeFunction()">执行</button>
+        </form>
+    </div>
+
+    <!-- 加载提示元素 -->
+    <div class="loading-overlay">
+        <div class="loading-text">please wait!</div>
+    </div>
+
+    <!-- 引入 Bootstrap 和 jQuery -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <script>
+        function executeFunction() {
+            // 显示加载提示
+            $('.loading-overlay').css('display', 'flex');
+
+            // 设置表单参数并提交
+            var selectedOption = $('#myTab .nav-link.active').attr('id').replace('-tab', '');
+            $('#selectedOption').val(selectedOption);
+
+            // 延迟提交（可选，增强提示可见性）
+            setTimeout(function() {
+                $('#executeForm').submit();
+            }, 1000);
+        }
+    </script>
+</body>
+</html>

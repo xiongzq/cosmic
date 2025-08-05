@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>文件下载</title>
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container mt-5">
+        <div class="alert alert-success">
+            <h4 class="alert-heading">执行成功！</h4>
+            <p>文件已生成，点击下方按钮下载。</p>
+            <hr>
+            <!-- 下载链接：使用后端传递的option和filename参数 -->
+            <a href="/download/{{ option }}/{{ filename }}"
+               class="btn btn-primary btn-lg">
+                下载 {{ filename }}
+            </a>
+            <br><br>
+            <!-- 返回功能选择页面 -->
+            <a href="/func" class="btn btn-secondary">返回功能选择</a>
+        </div>
+    </div>
+</body>
+</html>

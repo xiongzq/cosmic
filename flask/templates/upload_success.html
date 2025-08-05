@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>上传成功</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .success-message {
+            color: #28a745;
+            font-size: 1.2em;
+            margin-bottom: 20px;
+            padding: 15px;
+            background-color: #f0fff4;
+            border: 1px solid #c3e6c3;
+            border-radius: 4px;
+        }
+        .file-list {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #e9ecef;
+            border-radius: 4px;
+        }
+        .file-item {
+            margin: 8px 0;
+            padding-left: 10px;
+            border-left: 3px solid #007bff;
+        }
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 8px 16px;
+            background-color: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+        .back-link:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <h1>文件上传成功！</h1>
+
+    <div class="success-message">
+        您的文件已成功上传到服务器。
+    </div>
+
+    <div class="file-list">
+        <h3>上传的文件：</h3>
+        {% for file in files %}
+            <div class="file-item">
+                <strong>{{ file.type }}：</strong>{{ file.name }}
+            </div>
+        {% endfor %}
+    </div>
+
+    <a href="/func" class="back-link">下一步</a>
+</body>
+</html>
